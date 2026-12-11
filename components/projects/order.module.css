@@ -1,0 +1,51 @@
+.order { margin-top: 72px; }
+.title { margin: 0; font-size: clamp(1.5rem, 2.2vw, 1.875rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.intro { margin: 10px 0 0; max-width: 40em; font-size: 1.0625rem; color: var(--text-soft); }
+.sheet { display: grid; grid-template-columns: var(--shot) minmax(0, 1fr); gap: var(--gutter); margin-top: 32px; align-items: center; }
+
+.chart { --names: 148px; --reading: 64px; position: relative; height: 340px; font: 400 1.0625rem/1 var(--font-draft); font-variant-numeric: tabular-nums; }
+.level { position: absolute; left: 0; right: var(--reading); height: 0; border-top: 1.25px dashed var(--rule); color: var(--graphite); transition: color .25s, border-color .25s; }
+.level span { position: absolute; left: 0; bottom: 7px; width: var(--names); }
+.level b { font-weight: 400; }
+.level[data-live] { border-top: 1.25px solid #fff; color: #fff; }
+
+.plot { position: absolute; inset: 0 var(--reading) 0 var(--names); }
+.plot svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.plot polyline { fill: none; stroke: #fff; stroke-width: 1.75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.mark { position: absolute; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; background: var(--bg); border: 2px solid var(--coral); }
+/* On the side the line never comes from */
+.mark span { position: absolute; top: 12px; right: calc(100% + 10px); color: #ece9e4; font-size: 15px; }
+.mark[data-above] span { top: auto; bottom: 12px; }
+
+/* The thumb's centre travels the height of the plot, so it sits exactly at the end of the line. */
+.price { --thumb: 24px; position: absolute; right: -22px; top: calc(var(--thumb) / -2); width: 44px; height: calc(100% + var(--thumb)); margin: 0; appearance: none; background: none; writing-mode: vertical-lr; direction: rtl; cursor: grab; touch-action: none; }
+.price:active { cursor: grabbing; }
+.price:focus-visible { outline: none; }
+.price::-webkit-slider-runnable-track { width: 1px; height: 100%; margin-inline: auto; background: var(--rule); }
+.price::-moz-range-track { width: 1px; background: var(--rule); }
+.price::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: var(--thumb); margin-left: calc(var(--thumb) / -2); border-radius: 50%; border: 0; background: var(--coral); box-shadow: 0 0 0 3px var(--bg); }
+.price::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border-radius: 50%; border: 0; background: var(--coral); box-shadow: 0 0 0 3px var(--bg); }
+.price:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--coral); }
+.price:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--coral); }
+.reading { position: absolute; left: calc(100% + 20px); translate: 0 -50%; pointer-events: none; }
+
+.order .stages text { font-size: 18px; }
+.stages [data-now] { stroke: var(--coral); stroke-width: 2.5; }
+.packet { transition: transform .4s ease-in-out; }
+.status { margin: 12px 0 8px; min-height: 5.8em; font: 400 1.0625rem/1.45 var(--font-draft); color: #ece9e4; }
+
+@media (max-width: 900px) {
+  .sheet { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  /* The order's state stays in view above the finger doing the dragging */
+  .panel { order: -1; }
+  .stages { max-width: 330px; }
+  .status { min-height: 4.4em; }
+}
+@media (max-width: 600px) {
+  .chart { --names: 84px; --reading: 60px; height: 300px; }
+  .level b { display: block; margin-top: 18px; }
+  .level span { bottom: auto; top: -22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .level, .packet { transition: none; }
+}

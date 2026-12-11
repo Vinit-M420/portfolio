@@ -1,22 +1,15 @@
-import './globals.css'
-import Navbar from '../components/Navbar'
-import Hero from '../components/Hero'
-import Aboutme from '../components/Aboutme'
-import Skills from '../components/Skills'
-import Projects from '../components/Projects'
-import Footer from '../components/Footer'
+import { About } from "@/components/about/About";
+import { Experience } from "@/components/experience/Experience";
+import { Hero } from "@/components/hero/Hero";
+import { Projects } from "@/components/projects/Projects";
 
-
-export default function App() {
-
+export default function Home() {
   return (
-    <div>
-      <Navbar currentPath='/' />
-      <Hero  />
-      <Aboutme />
-      <Skills />   
+    <>
+      <Hero />
       <Projects />
-      <Footer />
-    </div>
-  )
+      <Experience />
+      <About />
+    </>
+  );
 }

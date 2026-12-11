@@ -1,0 +1,18 @@
+.experience { width: var(--sheet); margin: var(--gap-section) auto 0; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: 32px; font-size: var(--t-body); }
+.experience h2 { font-size: var(--t-section); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+.list { --gap: 56px; --x: 50%; --mid: calc(var(--t-title) * 0.6); display: grid; gap: var(--gap); }
+/* A line down the gutter joins one entry to the next. The coral mark is where I am now. */
+.list li::before { content: ""; position: absolute; z-index: 1; left: var(--x); top: var(--mid); width: 13px; height: 13px; margin: -6.5px; border: 2px solid #fff; background: var(--bg); }
+.list li:first-child::before { border-color: var(--coral); background: var(--coral); }
+.list li:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--x) - 0.5px); top: var(--mid); width: 1px; height: calc(100% + var(--gap)); background: var(--graphite); }
+.list li { position: relative; display: grid; grid-template-columns: var(--columns); gap: 8px var(--gutter); }
+.list h3 { font-size: var(--t-title); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.list h3 + p { margin-top: 4px; font-size: var(--t-body); color: var(--text-soft); }
+/* Sits on the same line as the role beside it */
+.dates { font: 400 var(--t-body)/calc(var(--t-title) * 1.2) var(--font-draft); color: var(--graphite); }
+.text { margin-top: 4px; max-width: 30em; font-size: var(--t-body); color: var(--text-soft); text-wrap: pretty; }
+@media (max-width: 699px) {
+  .list { --gap: 40px; --x: 7px; }
+  .list li { grid-template-columns: minmax(0, 1fr); padding-left: 32px; }
+}
