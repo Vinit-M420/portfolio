@@ -10,7 +10,6 @@ export function Footer() {
         <h2 className="sr-only">Contact</h2>
         <p className={s.contact}>{contact}</p>
         <a href={`mailto:${links.email}`} className={s.email}>{links.email}</a>
-        {/* "Download resume" goes here */}
       </div>
       <dl className={s.titleBlock}>
         <div><dt>Drawn by</dt><dd>{name}</dd></div>

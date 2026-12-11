@@ -12,20 +12,19 @@ const LAST_GROOVE = 39;
 /** The owner's favourite song. The arm and the disc only move while Spotify says the song is playing. */
 export function Record({ song }: { song: Song }) {
   const id = trackId(song.spotifyUrl);
-  const name = `Vinit's current favourite song: ${song.title} by ${song.artist}`;
+  const track = `${song.title} by ${song.artist}`;
+  const name = `Current favourite: ${track}`;
 
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const panelId = useId();
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false); // nothing is fetched from Spotify before the first press
-  const [played, setPlayed] = useState(false);
   const [arm, setArm] = useState<number | null>(null); // null: at rest, nothing playing
 
   const onPlayback = useCallback(({ isPaused, isBuffering, position, duration }: Playback) => {
     const progress = duration > 0 ? position / duration : 0;
     const playing = !isPaused && !isBuffering && progress < 1;
-    if (playing) setPlayed(true);
     setArm(playing ? Math.round(FIRST_GROOVE + progress * (LAST_GROOVE - FIRST_GROOVE)) : null);
   }, []);
 
@@ -52,6 +51,7 @@ export function Record({ song }: { song: Song }) {
   const face = (
     <>
       <span className={s.song}>
+        <span>{arm === null ? "Current favourite" : "Now playing"}</span>
         <span>{song.title}</span>
         <span>{song.artist}</span>
       </span>
@@ -64,19 +64,18 @@ export function Record({ song }: { song: Song }) {
   }
 
   return (
-    <div ref={root} className={s.record} data-floating={open || played || undefined}>
+    <div ref={root} className={s.record}>
       <button ref={button} type="button" className={s.toggle}
-        aria-label={arm === null ? name : `${name}, playing now`} aria-expanded={open} aria-controls={panelId}
+        aria-label={arm === null ? name : `Now playing: ${track}`} aria-expanded={open} aria-controls={panelId}
         onClick={() => { setLoaded(true); setOpen(!open); }}>
         {face}
       </button>
       {/* Hidden, never unmounted: closing the panel leaves the song playing */}
       <div id={panelId} role="group" aria-label="Song player" className={s.panel} data-open={open || undefined}>
         <div className={s.panelHead}>
-          <p>My current favourite</p>
           <a href={`https://open.spotify.com/track/${id}`}>Open in Spotify</a>
         </div>
-        {loaded && <Player id={id} title={`Spotify player: ${song.title} by ${song.artist}`} onPlayback={onPlayback} />}
+        {loaded && <Player id={id} title={`Spotify player: ${track}`} onPlayback={onPlayback} />}
         <p className={s.panelNote}>Closing this won&apos;t stop the music.</p>
       </div>
     </div>
