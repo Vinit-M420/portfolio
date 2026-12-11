@@ -1,0 +1,67 @@
+.home, .page { width: var(--sheet); margin-inline: auto; }
+.home { padding-top: var(--gap-section); }
+
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 32px; font-size: var(--t-body); }
+.top h2 { font-size: var(--t-section); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+
+.gallery { display: grid; grid-template-columns: var(--columns); gap: 72px var(--gutter); }
+
+/* 7:4 from the top: the one shape that cuts none of the screenshots through a button */
+.picture { position: relative; display: block; aspect-ratio: 7 / 4; }
+.crop { position: absolute; inset: 0; overflow: hidden; background: var(--plate); outline: 1px solid var(--line); }
+.crop img { object-fit: cover; object-position: 50% 0; }
+/* The portrait's corner brackets close in around whichever picture you point at. Each pseudo-element draws two. */
+.picture::before, .picture::after {
+  --arm: 28px; --w: 2px; --ink: linear-gradient(#fff 0 0);
+  content: ""; position: absolute; inset: -16px; opacity: 0; pointer-events: none;
+  transition: inset 0.3s var(--ease), opacity 0.2s;
+}
+.picture::before { background: var(--ink) 0 0 / var(--arm) var(--w), var(--ink) 0 0 / var(--w) var(--arm), var(--ink) 100% 100% / var(--arm) var(--w), var(--ink) 100% 100% / var(--w) var(--arm); background-repeat: no-repeat; }
+.picture::after { background: var(--ink) 100% 0 / var(--arm) var(--w), var(--ink) 100% 0 / var(--w) var(--arm), var(--ink) 0 100% / var(--arm) var(--w), var(--ink) 0 100% / var(--w) var(--arm); background-repeat: no-repeat; }
+.picture:focus-visible::before, .picture:focus-visible::after { inset: -8px; opacity: 1; }
+@media (hover: hover) {
+  .picture:hover::before, .picture:hover::after { inset: -8px; opacity: 1; }
+}
+
+.text { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 24px; margin-top: 16px; }
+.title { font-size: var(--t-title); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.links { display: flex; gap: 20px; font-size: 1.0625rem; }
+.description { grid-column: 1 / -1; max-width: 32em; font-size: 1.0625rem; color: var(--text-soft); text-wrap: pretty; }
+.stack { grid-column: 1 / -1; margin-top: 8px; font: 400 1rem/1.4 var(--font-draft); color: var(--graphite); }
+
+/* /projects --------------------------------------------------------------- */
+.page { --shot: calc((100% - var(--gutter)) * 2 / 3); display: grid; grid-template-columns: minmax(0, 1fr); gap: 120px; }
+.page h1 { margin-bottom: -72px; font-size: var(--t-name); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+/* Shares the strip with the record */
+.back { display: flex; align-items: center; height: var(--top); margin-bottom: 16px; }
+.row { display: grid; grid-template-columns: var(--shot) minmax(0, 1fr); gap: var(--gutter); align-items: center; }
+.page .text { display: block; margin: 0; }
+.page .title { font-size: 2rem; }
+.page .description { margin-top: 12px; }
+.page .stack { margin-top: 12px; }
+.page .links { margin-top: 12px; }
+.page .text { display: flex; flex-direction: column; }
+.page .links { order: 1; }
+.note { margin-top: 4px; font: 400 0.9375rem/1.4 var(--font-draft); color: var(--graphite); }
+.details { display: grid; grid-template-columns: var(--columns); gap: 24px var(--gutter); margin: 48px 0 0; padding: 0; list-style: none; font-size: 1.0625rem; color: var(--text-soft); }
+.details li { max-width: 32em; text-wrap: pretty; }
+
+/* Drawn diagrams ---------------------------------------------------------- */
+.pipeline { display: block; height: 100%; }
+.pipe { display: block; width: 100%; height: 100%; stroke: #fff; stroke-width: 1.75; fill: none; }
+.stage { fill: var(--plate); stroke: #fff; }
+.stage text { fill: #fff; stroke: none; font: 500 20px var(--font-draft); }
+.arrow { fill: #fff; stroke: none; }
+.packet { fill: var(--coral); stroke: none; }
+.textBtn { display: block; min-height: 44px; padding: 0; background: none; border: 0; color: #fff; font: 600 1.0625rem/1.2 var(--font-draft); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 6px; cursor: pointer; text-align: left; transition: text-decoration-color 0.2s; }
+.textBtn:hover { text-decoration-color: var(--coral); }
+
+@media (max-width: 900px) {
+  .page { gap: 88px; }
+  .page h1 { margin-bottom: -48px; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 699px) {
+  .gallery, .details { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .details { gap: 16px; margin-top: 32px; }
+}

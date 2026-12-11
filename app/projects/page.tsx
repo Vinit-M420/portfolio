@@ -1,16 +1,11 @@
-import AllProjects from "@/components/AllProjects"
-import Navbar from "@/components/Navbar"
-import { Metadata } from "next"
+import type { Metadata } from "next";
+import { AllProjects } from "@/components/projects/AllProjects";
 
-export const metadata : Metadata = {
+export const metadata: Metadata = {
   title: "Projects",
-}
+  description: "Every project in detail: a trading platform, a travel planner, a wallpaper hub and a data pipeline.",
+};
 
-export default  function AllProjectsContent() {
-    return (
-        <div>
-            <Navbar currentPath="/projects" />
-            <AllProjects />
-        </div>
-    )
+export default function ProjectsPage() {
+  return <AllProjects />;
 }

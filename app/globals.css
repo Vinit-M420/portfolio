@@ -1,46 +1,70 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --color-bg: #1E1E1E;
-  --color-text: #FFFFFF;
-  --color-orange: #FF5F57;
-  --color-green: #3CCF91;
-  --color-blue: #4AA8FF;
-  --color-purple: #9B6BFF;
+  --bg: #1e1e1e;
+  --plate: #282828; /* behind pictures and diagrams */
+  --text: #fff;
+  --text-soft: #dcd9d4;
+  --graphite: #b9b6b1; /* secondary text, 8:1 on --bg */
+  --rule: #6d6a66; /* the few lines there are */
+  --coral: #ff5f57; /* the one accent: the name, and anything that responds */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --line: #ffffff2e; /* frames, drawn lighter than rules */
+  --font-serif: var(--serif), "Lora", serif;
+  --font-draft: var(--draft), "National Park", sans-serif; /* small technical text only */
+  /* One page width, split into the same two columns in every section. 1152 and 48 are multiples of
+     the 24px drafting grid, so on a wide screen every edge lands on a grid line. */
+  --sheet: min(1152px, 100% - 48px);
+  --gutter: 48px;
+  --columns: minmax(0, 1fr) minmax(0, 1fr);
+  --gap-section: 136px;
+  --top: 72px; /* strip above the content that holds the record */
+
+  /* One type scale. Each step is about 1.5x the next, and only the name uses the first. */
+  --t-name: clamp(2.5rem, 4.5vw, 4rem);
+  --t-section: clamp(2rem, 3.2vw, 2.75rem);
+  --t-title: 1.75rem;
+  --t-lead: 1.25rem;
+  --t-body: 1.125rem;
+}
+@media (max-width: 900px) {
+  :root { --sheet: calc(100% - 32px); --gap-section: 96px; }
 }
 
-@layer utilities {
-  .bg-orange { background-color: #FF5F57; }
-  .bg-green { background-color: #3CCF91; }
-  .bg-blue { background-color: #4AA8FF; }
-  .bg-purple { background-color: #9B6BFF; }
-  .text-orange { color: #FF5F57; }
-  .text-green { color: #3CCF91; }
-  .text-blue { color: #4AA8FF; }
-  .text-purple {color: #9B6BFF; }
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 32px; background: var(--bg); color-scheme: dark; }
+  body {
+    color: var(--text);
+    font-family: var(--font-serif);
+    line-height: 1.55;
+    overflow-x: clip;
+    display: flow-root; /* keeps the hero's top margin inside, so the grid starts at the very top */
+    /* Drafting grid: 24px squares, heavier every fifth line, with one line down the centre of the page */
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(#ffffff10 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff10 1px, transparent 1px),
+      linear-gradient(#ffffff08 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: calc(50% + 60px) 24px, calc(50% + 60px) 24px, calc(50% + 12px) 24px, calc(50% + 12px) 24px;
+  }
+  :is(a, button):focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 0s !important; } }
 }
 
-
-body {
-  background-color: var(--color-bg);
-  margin: 0;
-  font-family: 'Lora', serif;
-  color: var(--color-text);
+/* A text link anywhere on the site. On hover a coral line is ruled over the grey one, left to right. */
+@utility link {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  background: linear-gradient(var(--coral) 0 0) 0 calc(100% - 7px) / 0 2px no-repeat, linear-gradient(var(--rule) 0 0) 0 calc(100% - 7px) / 100% 1px no-repeat;
+  transition: background-size 0.3s var(--ease);
+  &:is(:hover, :focus-visible) { background-size: 100% 2px, 100% 1px; }
 }
 
-/* Hide scrollbar for Chrome, Safari, Edge */
-body::-webkit-scrollbar {
-  display: none;
-}
-
-/* Hide scrollbar for Firefox */
-body {
-  scrollbar-width: none;
-}
-
-/* Prevent scrollbars but still allow scrolling */
-body {
-  -ms-overflow-style: none;  /* IE/Edge */
-  overflow-y: scroll;        /* ensures scrolling still works */
+/* Opens a section: a rule the full width of the sheet, with a tick at each end like a dimension line */
+@utility section-line {
+  position: relative; border-top: 1px solid var(--rule); padding-top: 32px;
+  &::before, &::after { content: ""; position: absolute; top: -7px; width: 1px; height: 13px; background: var(--graphite); }
+  &::before { left: 0; }
+  &::after { right: 0; }
 }

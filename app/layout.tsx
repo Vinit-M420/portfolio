@@ -1,52 +1,37 @@
-// app/layout.tsx
+import type { Metadata } from "next";
+import { Lora, National_Park } from "next/font/google";
+import { Footer } from "@/components/footer/Footer";
+import { Header } from "@/components/header/Header";
+import { site } from "@/items/site";
 import "./globals.css";
 
-export const metadata = {
-  title: {
-    default: "Vinit M | Full Stack Developer",
-    template: "%s | Vinit M",
-  },
-  description:
-    "I'm Vinit, a full-stack developer based out of Mumbai. This is my personal website to show my interests, projects and creativity.",
-  openGraph: {
-    title: "Vinit M | Full Stack Developer",
-    description:
-      "Explore Vinit M's portfolio, featuring full-stack projects and skills.",
-    url: "https://www.vinitm.com",
-    type: "website",
-    images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Vinit M | Full Stack Developer",    
-    description:
-      "Explore Vinit M's portfolio, featuring full-stack projects and skills.",
-    images: ["/opengraph-image.png"],
-  },
+const lora = Lora({ subsets: ["latin"], variable: "--serif" });
+// Round-ended, single-stroke letterforms: the closest web font to drafting-template lettering.
+const park = National_Park({ subsets: ["latin"], variable: "--draft" });
+
+const title = "Vinit M | Full-Stack Engineer";
+const description = "Vinit is a full-stack engineer in Mumbai, building web apps with Next.js, React and TypeScript.";
+
+// app/opengraph-image.png is picked up automatically for both Open Graph and X.
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: title, template: "%s | Vinit M" },
+  description,
+  openGraph: { title, description, url: site.url, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-type RootLayoutProps = {
-  children: React.ReactNode;
-};
-
-export default function RootLayout({ children }: RootLayoutProps) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-      <link
-        rel="preload"
-        as="image"
-        href="/meactually.png"
-        imageSrcSet="/meactually.png 1x"
-      />
-      <link
-        rel="preload"
-        as="image"
-        href="/bokuto.jpg"
-        imageSrcSet="/bokuto.jpg 1x"
-      />
-      </head>
-      <body>{children}</body>
+    <html lang="en" className={`${lora.variable} ${park.variable}`}>
+      <body>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-3 focus:text-black">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
