@@ -12,6 +12,8 @@ export type Experience = { role: string; place: string; dates: string; text?: st
 export const site = {
   url: "https://www.vinitm.com",
   name: "Vinit",
+  fullName: "Vinit Motghare",
+  xHandle: "@vinit_here",
   role: "Full-stack engineer",
   location: "Mumbai",
   intro:
